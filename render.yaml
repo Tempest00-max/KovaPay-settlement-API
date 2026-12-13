@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: kovapay-settlement-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kovapay-db
+          property: connectionString
+      - key: WEBHOOK_SECRET
+        value: whsec_kovapay_staging_9f8e7d6c5b4a
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:3000,http://127.0.0.1:3000
+
+databases:
+  - name: kovapay-db
+    plan: free

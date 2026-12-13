@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "KovaPay v1 Legacy Payouts Suite",
+    "_postman_id": "a1b2c3d4-9941-4812-kova-legacyv10001",
+    "description": "Legacy v1 partner regression suite for KovaPay merchant payout exports.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/healthz",
+          "host": ["{{base_url}}"],
+          "path": ["healthz"]
+        }
+      }
+    },
+    {
+      "name": "02 - v1 List Merchant Payouts Page 1 (Offset 0)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Legacy v1 response shape is preserved', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('merchant_id', pm.environment.get('merchant_id'));",
+              "    pm.expect(json).to.have.property('balance');",
+              "    pm.expect(json).to.have.property('total');",
+              "    pm.expect(json).to.have.property('offset', 0);",
+              "    pm.expect(json).to.have.property('limit', 5);",
+              "    pm.expect(json.payouts).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/merchants/{{merchant_id}}/payouts?offset=0&limit=5",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "merchants", "{{merchant_id}}", "payouts"],
+          "query": [
+            { "key": "offset", "value": "0" },
+            { "key": "limit", "value": "5" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 - v1 List Merchant Payouts Page 2 (Offset 5)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Offset 5 returned', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('offset', 5);",
+              "    pm.expect(json.payouts).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/merchants/{{merchant_id}}/payouts?offset=5&limit=5",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "merchants", "{{merchant_id}}", "payouts"],
+          "query": [
+            { "key": "offset", "value": "5" },
+            { "key": "limit", "value": "5" }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://kovapay-settlement-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/healthz",
+      "destination": "https://kovapay-settlement-api.onrender.com/healthz"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+      ]
+    }
+  ]
+}

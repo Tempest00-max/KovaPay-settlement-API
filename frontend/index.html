@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KovaPay Ops Console — Settlement Ledger v2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>KovaPay Ops Console</h1>
+      <span class="badge" style="background: rgba(34, 197, 94, 0.16); color: #22c55e; border-color: rgba(34, 197, 94, 0.35);">v2.0 Cursor / Cents</span>
+    </div>
+    <div class="controls">
+      <label for="merchantSelect">Merchant:</label>
+      <select id="merchantSelect">
+        <option value="mer_9941">mer_9941 — Apex Logistics Ltd</option>
+        <option value="mer_4410">mer_4410 — Northstar Freight Co</option>
+      </select>
+      <select id="statusFilter">
+        <option value="">All Statuses</option>
+        <option value="SETTLED">SETTLED</option>
+        <option value="PROCESSING">PROCESSING</option>
+        <option value="PENDING">PENDING</option>
+        <option value="FAILED">FAILED</option>
+        <option value="REVERSED">REVERSED</option>
+      </select>
+      <button id="refreshBtn" class="btn">Refresh</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBanner" class="banner hidden"></div>
+
+    <section class="stats-grid">
+      <div class="card">
+        <span class="label">Merchant Balance (Exact Cents)</span>
+        <strong id="merchantBalance" class="metric">—</strong>
+      </div>
+      <div class="card">
+        <span class="label">Loaded Rows Sum (Exact Cents)</span>
+        <strong id="pageSum" class="metric">—</strong>
+      </div>
+      <div class="card">
+        <span class="label">Loaded Rows</span>
+        <strong id="rowCount" class="metric">0</strong>
+      </div>
+      <div class="card">
+        <span class="label">API Mode</span>
+        <strong id="apiMode" class="metric" style="color: #22c55e; font-size: 16px;">v2 (Cursor / Integer Cents)</strong>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-header">
+        <h2>Settlement Payouts</h2>
+        <div class="pager">
+          <span id="pageInfo">Cursor: initial</span>
+          <button id="loadMoreBtn" class="btn secondary" disabled>Load More (Cursor)</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Payout ID</th>
+            <th>Status</th>
+            <th>Amount</th>
+            <th>Ledger Entries</th>
+            <th>Created At (UTC)</th>
+          </tr>
+        </thead>
+        <tbody id="payoutRows">
+          <tr><td colspan="5" class="muted">Loading payouts...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
